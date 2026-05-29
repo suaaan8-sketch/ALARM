@@ -1,0 +1,1437 @@
+:root {
+  /* Premium Harmonies & Design Tokens */
+  --bg-color: #080610;
+  --panel-bg: rgba(16, 12, 34, 0.45);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --panel-shadow: rgba(0, 0, 0, 0.5);
+  
+  --primary-color: #9d4edd; /* Electric Violet */
+  --primary-glow: rgba(157, 78, 221, 0.4);
+  
+  --accent-color: #00f5d4; /* Electric Cyan */
+  --accent-glow: rgba(0, 245, 212, 0.4);
+  
+  --second-color: #ff007f; /* Sunset Pink */
+  --second-glow: rgba(255, 0, 127, 0.45);
+
+  --text-primary: #f8f9fa;
+  --text-normal: #c7cdd6;
+  --text-muted: #727a87;
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'Orbitron', sans-serif;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.15s ease-out;
+  
+  --border-radius-lg: 24px;
+  --border-radius-md: 14px;
+  --border-radius-sm: 8px;
+}
+
+/* Global Reset & Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-normal);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* Dynamic Ambient Glow Orbs */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.glow-1 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+}
+
+.glow-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+  bottom: -15%;
+  right: -5%;
+}
+
+.glow-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--second-color) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.25;
+}
+
+/* Premium App Container (Glassmorphic) */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  min-height: 680px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 24px 64px var(--panel-shadow), 
+              inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header & Brand Styling */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--second-color));
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--border-radius-md);
+  box-shadow: 0 8px 16px var(--primary-glow);
+}
+
+.brand h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand h1 .sub-brand {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: var(--accent-color);
+  margin-top: 4px;
+}
+
+/* Nav Tab Navigation */
+.tab-navigation {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn svg {
+  transition: var(--transition-smooth);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-btn.active {
+  background: linear-gradient(90deg, var(--primary-color), rgba(157, 78, 221, 0.6));
+  color: #fff;
+  box-shadow: 0 8px 20px var(--primary-glow);
+}
+
+.tab-btn.active svg {
+  transform: rotate(15deg);
+}
+
+/* Main Content Area */
+.app-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Tab Screens Switching Toggle */
+.tab-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tab-content.active {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   1. CLOCK & ALARM COMPONENT
+   ========================================================================== */
+.clock-display-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 16px 0 32px 0;
+  flex-wrap: wrap;
+}
+
+/* Beautiful SVG Analog Clock styling */
+.analog-clock-container {
+  width: 190px;
+  height: 190px;
+  position: relative;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+}
+
+.analog-clock {
+  width: 100%;
+  height: 100%;
+}
+
+.clock-face-border {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2.5;
+}
+
+.clock-ticks line {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.clock-ticks line:nth-child(3n) {
+  stroke: var(--accent-color);
+  stroke-width: 2.5;
+}
+
+.clock-hand {
+  stroke-linecap: round;
+  transform-origin: 100px 100px;
+  transition: transform 0.1s cubic-bezier(0.4, 2.3, 0.3, 0.8);
+}
+
+.hand-hour {
+  stroke: var(--text-primary);
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
+}
+
+.hand-minute {
+  stroke: var(--primary-color);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px var(--primary-glow));
+}
+
+.hand-second {
+  stroke: var(--second-color);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px var(--second-glow));
+}
+
+.clock-center-pin {
+  fill: var(--bg-color);
+  stroke: var(--text-primary);
+  stroke-width: 1.5;
+}
+
+/* Digital Time Glass Panel */
+.digital-clock-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 24px 36px;
+  border-radius: var(--border-radius-md);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+  min-width: 280px;
+}
+
+.date-display {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.time-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.digital-time-digits {
+  font-family: var(--font-mono);
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.digital-time-ampm {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-color);
+  letter-spacing: 1px;
+}
+
+/* Alarms Section layout */
+.alarms-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 24px;
+}
+
+.alarms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.alarms-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alarms-header h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: var(--accent-color);
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Alarm List Grid Layout */
+.alarms-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.alarms-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alarms-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+}
+
+.alarms-container::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Fallback messages */
+.no-alarms {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 16px;
+  background: rgba(255,255,255,0.01);
+  border-radius: var(--border-radius-md);
+  border: 1px dashed rgba(255,255,255,0.05);
+}
+
+.no-alarms svg {
+  margin-bottom: 12px;
+}
+
+.no-alarms p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Individual Alarm Item Card */
+.alarm-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 16px 20px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.alarm-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(157, 78, 221, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.alarm-card.active-ring::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.alarm-card.inactive-alarm {
+  opacity: 0.6;
+}
+
+.alarm-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alarm-card-time {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.alarm-card-ampm {
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.alarm-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alarm-card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alarm-card-days {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 4px;
+}
+
+.day-badge {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.day-badge.active-day {
+  background: rgba(0, 245, 212, 0.1);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.alarm-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  padding-top: 10px;
+}
+
+.alarm-tone-tag {
+  font-size: 11px;
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-delete-alarm {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: var(--transition-fast);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-delete-alarm:hover {
+  color: var(--second-color);
+  background: rgba(255, 0, 127, 0.1);
+}
+
+/* ==========================================================================
+   2. STOPWATCH COMPONENT
+   ========================================================================== */
+.stopwatch-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  gap: 32px;
+}
+
+.stopwatch-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius-lg);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.stopwatch-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+}
+
+.stopwatch-digits {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -2px;
+  text-shadow: 0 0 24px rgba(255,255,255,0.1);
+}
+
+.control-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Laps Section */
+.laps-section {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.laps-section.hidden {
+  display: none !important;
+}
+
+.laps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.laps-header h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-clear:hover {
+  color: var(--second-color);
+}
+
+.laps-list-wrapper {
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.laps-list-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+
+.laps-list-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+}
+
+.laps-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.laps-table th, .laps-table td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.laps-table th {
+  color: var(--text-muted);
+  font-weight: 400;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.laps-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+.laps-table tr:last-child {
+  border-bottom: none;
+}
+
+.laps-table td:nth-child(2), .laps-table td:nth-child(3) {
+  font-family: var(--font-mono);
+}
+
+.laps-table tr.lap-fastest {
+  color: var(--accent-color);
+}
+
+.laps-table tr.lap-slowest {
+  color: var(--second-color);
+}
+
+/* ==========================================================================
+   3. TIMER COMPONENT
+   ========================================================================== */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 24px;
+}
+
+.timer-visual-wrapper {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.timer-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.02);
+  stroke-width: 7;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke: var(--accent-color);
+  stroke-dasharray: 534; /* 2 * PI * r (r=85 -> 534) */
+  stroke-dashoffset: 0;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear, stroke var(--transition-smooth);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.timer-text-container {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+}
+
+/* Time inputs within timer countdown circle */
+.timer-pickers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.picker-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.picker-col input {
+  background: transparent;
+  border: none;
+  width: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.picker-col input::-webkit-inner-spin-button,
+.picker-col input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.picker-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.picker-colon {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  animation: pulse-colon 1.5s infinite;
+}
+
+.timer-countdown-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#timer-countdown-time {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+}
+
+.timer-sound-selection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 8px 16px;
+  border-radius: 50px;
+}
+
+.timer-sound-selection label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   BUTTONS AND CONTROLS
+   ========================================================================== */
+.btn {
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), rgba(157, 78, 221, 0.7));
+  color: #fff;
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px var(--primary-glow);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-normal);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-color), rgba(0, 245, 212, 0.7));
+  color: var(--bg-color);
+  font-weight: 700;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px var(--accent-glow);
+}
+
+.action-btn {
+  min-width: 130px;
+}
+
+/* ==========================================================================
+   FORM CONTROLS (CUSTOM INTERACTIVES)
+   ========================================================================== */
+.custom-select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.custom-select option {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.custom-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.custom-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  transition: var(--transition-fast);
+}
+
+.custom-input::placeholder {
+  color: var(--text-muted);
+}
+
+.custom-input:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+/* ==========================================================================
+   MODAL OVERLAY (GLASS PANEL)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 3, 12, 0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(16, 12, 34, 0.8);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 
+              inset 0 1px 1px rgba(255,255,255,0.08);
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+}
+
+.btn-close:hover {
+  color: var(--second-color);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+/* Modal Time Pickers */
+.time-inputs {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.time-picker-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-picker-control input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  width: 80px;
+  height: 60px;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.time-picker-control input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+/* Day circular Selector buttons */
+.day-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.day-btn {
+  cursor: pointer;
+}
+
+.day-btn span {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.day-btn input:checked + span {
+  background: linear-gradient(135deg, var(--primary-color), rgba(157, 78, 221, 0.8));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 14px var(--primary-glow);
+}
+
+.day-btn:hover span {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+/* Toggle Switch slider styles */
+.form-row {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: .3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-muted);
+  transition: .3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .slider {
+  background-color: rgba(0, 245, 212, 0.15);
+  border-color: var(--accent-color);
+}
+
+.toggle-switch input:checked + .slider:before {
+  transform: translateX(20px);
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.toggle-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle-label .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.toggle-label .desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 20px;
+}
+
+/* ==========================================================================
+   ALARM TRIGGER OVERLAY (FULL WAKE SCREEN)
+   ========================================================================== */
+.alarm-trigger-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at center, #180d38 0%, var(--bg-color) 100%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.trigger-effects-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Pulsating Soundwave rings */
+.pulse-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  width: 250px;
+  height: 250px;
+  animation: pulse-ring-animation 3s cubic-bezier(0.21, 0.82, 0.35, 1) infinite;
+  opacity: 0;
+  box-shadow: 0 0 30px rgba(0, 245, 212, 0.1);
+}
+
+.ring-2 {
+  animation-delay: 1s;
+  border-color: rgba(157, 78, 221, 0.4);
+  box-shadow: 0 0 30px rgba(157, 78, 221, 0.1);
+}
+
+.ring-3 {
+  animation-delay: 2s;
+  border-color: rgba(255, 0, 127, 0.4);
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.1);
+}
+
+.trigger-box {
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 500px;
+}
+
+.trigger-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+  color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  box-shadow: 0 16px 48px var(--accent-glow);
+  animation: shake-bell 0.5s infinite;
+}
+
+#trigger-time-digits {
+  font-family: var(--font-mono);
+  font-size: 72px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 30px var(--accent-glow);
+}
+
+#trigger-alarm-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.trigger-sound-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  background: rgba(255,255,255,0.03);
+  padding: 6px 16px;
+  border-radius: 50px;
+}
+
+.trigger-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-snooze {
+  border: none;
+  padding: 16px 32px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  transition: var(--transition-smooth);
+}
+
+.btn-snooze:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-dismiss {
+  border: none;
+  padding: 16px 32px;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--second-color), #d0006f);
+  color: #fff;
+  box-shadow: 0 8px 24px var(--second-glow);
+  transition: var(--transition-smooth);
+}
+
+.btn-dismiss:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--second-glow);
+}
+
+/* Audio Unlock Banner style */
+.audio-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 12, 34, 0.85);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--panel-border);
+  border-radius: 50px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  z-index: 150;
+  width: 90%;
+  max-width: 550px;
+}
+
+.audio-banner p {
+  font-size: 12px;
+  color: var(--text-normal);
+}
+
+.btn-banner-close {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   ANIMATIONS KEYFRAMES
+   ========================================================================== */
+@keyframes pulse-colon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes pulse-ring-animation {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes shake-bell {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(12deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-8deg); }
+  75% { transform: rotate(4deg); }
+  90% { transform: rotate(-4deg); }
+}
+
+.animate-zoom-in {
+  animation: zoom-in-frame 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes zoom-in-frame {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility visibility helper */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 20px;
+    min-height: auto;
+  }
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand {
+    justify-content: center;
+  }
+  .tab-navigation {
+    justify-content: center;
+  }
+  .clock-display-wrapper {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .digital-clock-panel {
+    min-width: 100%;
+    text-align: center;
+  }
+  .time-main {
+    justify-content: center;
+  }
+  .stopwatch-digits {
+    font-size: 48px;
+  }
+  #timer-countdown-time {
+    font-size: 28px;
+  }
+  .timer-visual-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  .day-selector-grid {
+    gap: 4px;
+  }
+  .day-btn span {
+    font-size: 11px;
+  }
+}
